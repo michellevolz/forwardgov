@@ -104,6 +104,11 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .logo img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;opacity:0}
 .logo.has{background:#fff}.logo.has img{opacity:1}.logo.has .ini{visibility:hidden}
 .ini{font:700 15px/1 var(--hf);color:var(--mute)}
+header.photo{position:relative;isolation:isolate;overflow:hidden}
+header.photo::before{content:"";position:absolute;inset:0;background:var(--photo) var(--pos,center)/cover;filter:grayscale(1) contrast(1.05);z-index:-2}
+header.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#00463cf2 0%,#00463cd9 45%,#00463c99 100%);z-index:-1}
+@media(max-width:760px){header.photo::after{background:#00463ce0}}
+.credit{position:absolute;right:max(5vw,16px);bottom:8px;font-size:12px;color:#c4ddd2;opacity:.8}.credit a{color:inherit}
 #looks{position:fixed;right:16px;bottom:16px;z-index:9;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#fff;color:#101418;border:1px solid #ccc;border-radius:12px;padding:8px 10px;box-shadow:0 6px 24px #0003;font-size:14px;max-width:calc(100vw - 32px)}
 #looks button{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:8px;border:1.5px solid #ccc;background:#fff;color:#101418;cursor:pointer}
 #looks button[aria-pressed=true]{background:#101418;color:#fff;border-color:#101418}
@@ -187,7 +192,15 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 // ---- Settings: fill these in at launch ----
 const SUBSTACK = '';   // e.g. 'https://forwardgov.substack.com' — turns on the real signup form
 const CONTACT = '';    // e.g. 'hello@forwardgov.com'
-const SUGGEST = '';    // link to the "Suggest a company" form (e.g. a Google Form) — shows the Suggest buttons
+const SUGGEST = '';
+// Hero photo: set HERO to one of the keys below (or '' for plain green). Photos are free under the Unsplash License.
+const HERO = '';
+const PHOTOS = {
+  cityhall: { img: 'https://images.unsplash.com/photo-1481945066639-c64a4b227819?fm=jpg&q=70&w=2400&auto=format&fit=crop', by: 'Scott Webb', page: 'https://unsplash.com/photos/K8PXJMU2-3s', what: 'Toronto City Hall' },
+  buses: { img: 'https://images.unsplash.com/photo-1712164910748-a7c0b25121f1?fm=jpg&q=70&w=2400&auto=format&fit=crop', by: 'Connor Gan', page: 'https://unsplash.com/photos/a-couple-of-buses-driving-down-a-street-next-to-tall-buildings-M1RaOiz0g7Y', what: 'Seattle' },
+  capitol: { img: 'https://images.unsplash.com/photo-1655127275857-d76abbf01e45?fm=jpg&q=70&w=2400&auto=format&fit=crop', by: 'Pete Alexopoulos', page: 'https://unsplash.com/photos/a-building-with-a-dome-and-a-flag-on-top-hNUNit89ZB8', what: 'Texas State Capitol' },
+  crosswalk: { img: 'https://images.unsplash.com/photo-1763336328759-1ba8a6b58409?fm=jpg&q=70&w=2400&auto=format&fit=crop', by: 'Gustavo Espinosa', page: 'https://unsplash.com/photos/people-crossing-street-with-bus-and-cars-loGGy8KFY80', what: 'City crosswalk' }
+};    // link to the "Suggest a company" form (e.g. a Google Form) — shows the Suggest buttons
 // -------------------------------------------
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -278,6 +291,16 @@ if (SUBSTACK) {
   $('signup').innerHTML = `<iframe class="ss" src="${esc(SUBSTACK.replace(/\/$/, ''))}/embed" title="Subscribe to ForwardGov" scrolling="no"></iframe>`;
 } else {
   $('subForm').addEventListener('submit', e => { e.preventDefault(); $('subNote').textContent = 'Signups open at launch. Thanks for your patience!'; });
+}
+{
+  let h = HERO; try { h = new URLSearchParams(location.search).get('hero') ?? HERO; } catch (e) {}
+  const ph = PHOTOS[h], hd = document.querySelector('header');
+  if (ph) {
+    hd.classList.add('photo'); hd.style.setProperty('--photo', `url("${ph.img}")`);
+    const c = document.createElement('span'); c.className = 'credit';
+    c.innerHTML = `${esc(ph.what)} · Photo by <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.by)}</a> on Unsplash`;
+    hd.appendChild(c);
+  }
 }
 if (SUGGEST) for (const x of document.querySelectorAll('.nosuggest')) x.remove();
 if (SUGGEST) for (const a of document.querySelectorAll('.suggest')) { a.href = SUGGEST; a.hidden = false; }
