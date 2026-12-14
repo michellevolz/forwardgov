@@ -6,10 +6,10 @@ header{background:#00463c;color:#fff;padding:28px max(5vw,16px)}h1{margin:0;font
 main{max-width:1280px;margin:0 auto;padding:24px max(3vw,12px);display:grid;gap:28px}
 h2{margin:0 0 8px;font-size:22px}.frame{border:1px solid #d5e2da;border-radius:12px;overflow:hidden;background:#fff;aspect-ratio:1280/560}
 iframe{width:1280px;height:560px;border:0;transform-origin:0 0}</style></head>
-<body><header><h1>Hero options</h1><p>The same page with four photo backdrops, plus the plain green for comparison. Photos are free under the Unsplash License.</p></header>
+<body><header><h1>Hero options</h1><p>The same page with three photo backdrops, plus the plain green for comparison. Photos are free under the Unsplash License.</p></header>
 <main id="m"></main>
 <script>{
-const opts=[['A','cityhall','Toronto City Hall'],['B','buses','Seattle buses'],['C','capitol','Texas State Capitol dome'],['D','crosswalk','City crosswalk'],['Plain','','Plain green (current)']];
+const opts=[['A','cityhall','Toronto City Hall'],['B','buses','Seattle buses'],['C','capitol','Texas State Capitol dome'],['Plain','','Plain green (current)']];
 const m=document.getElementById('m');
 m.innerHTML=opts.map(([k,h,n])=>`<section><h2>${k}: ${n}</h2><div class="frame"><iframe loading="lazy" title="${n}" src="index.html?hero=${h}" scrolling="no"></iframe></div></section>`).join('');
 const fit=()=>{for(const f of document.querySelectorAll('.frame')){f.firstChild.style.transform=`scale(${f.clientWidth/1280})`}};
