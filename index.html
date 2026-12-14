@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForwardGov</title>
+<meta name="claude:search" content="ForwardGov's launch site: a curated, searchable directory of state and local government technology startups and mission-driven employers, each with a short profile and a link to its website or careers page. Visitors filter by category, search by name, and sign up for a weekly jobs newsletter. Dark ink hero with ice-blue cards and a hot pink accent, like a startup job board or build list.">
+<meta name="description" content="The List: the state and local govtech startups worth working for, plus a weekly jobs email. Independent and never pay-to-play.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#fff,#0c2f3d);--ink:light-dark(#06222e,#e6f4f8);--mute:light-dark(#3c5a66,#9fbcc7);--line:light-dark(#b9dbe6,#1d4a5a);--deep:#06222e;--pink:#ff2e7e;--pinkink:light-dark(#c8105a,#ff6fa5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.mark{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{background:var(--deep);color:#fff;padding:14px max(5vw,16px);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.mark{font-size:22px;text-decoration:none}.mark b{color:var(--pink)}
+nav .links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.85;font-weight:500;padding:10px 0}nav .links a:hover{opacity:1}
+header{background:var(--deep);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+header h1{font-size:clamp(34px,5.2vw,56px)}
+header p{color:#bcd6df;font-size:18px;max-width:60ch;margin:18px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--pink);background:var(--pink);color:#fff;cursor:pointer;font:inherit;font-weight:600}
+.btn.ghost{background:transparent;color:#fff;border-color:#ffffff55}
+.btn:focus-visible,input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #ffffff33}
+.stats div{padding:16px 12px 0 0}
+.stats b{display:block;font:700 clamp(36px,5vw,52px)/1 "Space Grotesk",sans-serif;color:var(--pink)}
+.stats span{color:#bcd6df;font-size:14px}
+.bars{margin-top:22px;display:grid;gap:6px}
+.bars button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px;color:#dff1f7;min-height:28px}
+.bars i{display:block;height:12px;border-radius:6px;background:#ff2e7e}
+.bars button:hover i,.bars button:focus-visible i{background:#fff}
+.bars button:focus-visible{outline:3px solid var(--pink)}
+.bars em{font-style:normal;text-align:right;color:#bcd6df}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0 14px}
+.tools input,.tools select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.tools input{flex:1 1 260px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chips button{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--mute);font-size:14px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:21px}
+.cat{font-size:13px;font-weight:600;color:var(--pinkink)}
+.card p{margin:0;flex:1}
+.meta{font-size:13px;color:var(--mute)}
+.disc{font-size:13px;background:light-dark(#fff1f6,#3a1427);border-radius:8px;padding:8px 10px}
+.go{font-weight:600;font-size:15px;text-decoration:none;color:var(--pinkink);align-self:flex-start;padding:6px 0}
+.go:hover{text-decoration:underline}
+.soon{font-size:13px;color:var(--mute)}
+h2{font-size:clamp(30px,4vw,44px)}
+.lede{color:var(--mute);max-width:65ch;margin:10px 0 0;font-size:17px}
+#mission{background:var(--card);border-block:1px solid var(--line)}
+#mission .card{background:var(--bg)}
+#newsletter{background:var(--pink);color:#fff}
+#newsletter .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+#newsletter p{font-size:18px;margin:14px 0 0;max-width:55ch}
+#newsletter ul{margin:14px 0 0;padding-left:20px}
+form.sub{display:flex;gap:10px;flex-wrap:wrap}
+form.sub input{flex:1 1 220px;font:inherit;font-size:16px;min-height:48px;padding:0 16px;border:0;border-radius:999px;color:#06222e}
+form.sub button{background:var(--deep);border-color:var(--deep)}
+.note{font-size:14px;margin-top:10px;opacity:.9}
+iframe.ss{width:100%;height:320px;border:0;border-radius:14px;background:#fff}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:24px}
+.about h3{font-size:20px;margin-bottom:8px}.about p{margin:0;color:var(--mute)}
+footer{background:var(--deep);color:#bcd6df;font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:760px){header .wrap,#newsletter .wrap{grid-template-columns:minmax(0,1fr)}nav .links{margin-left:0;gap:14px;font-size:15px}nav .links a{padding:4px 0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="mark" href="#top">Forward<b>Gov</b></a>
+  <div class="links"><a href="#list">The List</a><a href="#mission">Mission employers</a><a href="#newsletter">Newsletter</a><a href="#about">About</a></div>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap">
+  <div>
+    <h1>The govtech startups worth working for.</h1>
+    <p>A curated list of the companies modernizing state and local government, from 911 to permitting to transit. Find one you believe in, then go apply.</p>
+    <div class="btns"><a class="btn" href="#list">Browse the List</a><a class="btn ghost" href="#newsletter">Get the weekly jobs email</a></div>
+  </div>
+  <div>
+  <div class="stats">
+    <div><b id="nStart">74</b><span>startups</span></div>
+    <div><b id="nCat">13</b><span>categories</span></div>
+    <div><b id="nMis">10</b><span>mission employers</span></div>
+  </div>
+  <div class="bars" id="bars" aria-label="Startups by category"></div>
+  </div>
+</div></header>
+
+<main>
+<section class="band" id="list"><div class="wrap">
+  <h2>The List</h2>
+  <p class="lede">Independent companies building for cities, counties and states. Every company is picked by hand. Nobody pays to be here.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search by name, problem or city" aria-label="Search the List">
+    <select id="sort" aria-label="Sort"><option value="az">A to Z</option><option value="cat">By category</option></select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"><p>Loading the List…</p></div>
+</div></section>
+
+<section class="band" id="mission"><div class="wrap">
+  <h2>Mission employers</h2>
+  <p class="lede">Nonprofits, agencies and government teams doing the work directly. Not startups, but some of the best places to learn the field.</p>
+  <div class="grid" id="mgrid" style="margin-top:22px"></div>
+</div></section>
+
+<section class="band" id="newsletter"><div class="wrap">
+  <div>
+    <h2>New jobs, every week.</h2>
+    <p>One short email with the best open roles at companies on the List, plus occasional essays on how government technology is changing.</p>
+  </div>
+  <div id="signup">
+    <form class="sub" id="subForm">
+      <label for="email" class="sr" style="position:absolute;left:-9999px">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" required>
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+    <p class="note" id="subNote">Free. Unsubscribe anytime.</p>
+  </div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap">
+  <h2>Why ForwardGov</h2>
+  <div class="about">
+    <div><h3>For technologists</h3><p>Great engineers, designers and operators want to work on problems that matter. Most never hear about the companies doing it in their own city hall. This List is the shortcut.</p></div>
+    <div><h3>How companies get on</h3><p>Independent (not owned by a large incumbent or roll-up), focused on state and local government, and actively building. We review the List regularly and remove companies that are acquired or go quiet.</p></div>
+    <div><h3>No pay-to-play</h3><p>Companies cannot buy a spot, a ranking or a mention in the newsletter. The List is an independent personal project.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span class="mark" style="color:#fff">Forward<b>Gov</b></span>
+  <span>Know a company that belongs here? <span id="contact">Reply to any newsletter.</span></span>
+</div></footer>
+
+<script>
+{
+// ---- Settings: fill these in at launch ----
+const SUBSTACK = '';   // e.g. 'https://forwardgov.substack.com' — turns on the real signup form
+const CONTACT = '';    // e.g. 'hello@forwardgov.com'
+// -------------------------------------------
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+
+function parseCSV(text) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i+1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  const head = rows.shift().map(h => h.trim());
+  return rows.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));
+}
+
+function card(c) {
+  const link = safeUrl(c.careers) || safeUrl(c.website);
+  const label = safeUrl(c.careers) ? 'See open roles' : 'Visit website';
+  const meta = [c.location, c.stage].filter(Boolean).map(esc).join(' · ');
+  return `<article class="card">
+    <span class="cat">${esc(c.category)}</span>
+    <h3>${esc(c.name)}</h3>
+    <p>${esc(c.description)}</p>
+    ${meta ? `<span class="meta">${meta}</span>` : ''}
+    ${c.disclosure ? `<span class="disc">${esc(c.disclosure)}</span>` : ''}
+    ${link ? `<a class="go" href="${esc(link)}" target="_blank" rel="noopener">${label} ↗</a>` : `<span class="soon">Link coming soon</span>`}
+  </article>`;
+}
+
+let all = [], cat = 'All';
+const $ = id => document.getElementById(id);
+
+function render() {
+  const q = $('q').value.trim().toLowerCase();
+  let list = all.filter(c => c.section === 'startup' && (cat === 'All' || c.category === cat) &&
+    (!q || [c.name, c.description, c.category, c.location].join(' ').toLowerCase().includes(q)));
+  const by = $('sort').value;
+  list.sort((a, b) => by === 'cat' ? a.category.localeCompare(b.category) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name, undefined, {sensitivity: 'base'}));
+  $('grid').innerHTML = list.length ? list.map(card).join('') : '<p>No companies match that search yet.</p>';
+  $('count').textContent = `Showing ${list.length} of ${all.filter(c => c.section === 'startup').length} startups`;
+}
+
+function start(text) {
+  all = parseCSV(text);
+  const startups = all.filter(c => c.section === 'startup');
+  const cats = [...new Set(startups.map(c => c.category))].sort();
+  $('nStart').textContent = startups.length;
+  $('nCat').textContent = cats.length;
+  $('nMis').textContent = all.filter(c => c.section === 'mission').length;
+  $('chips').innerHTML = ['All', ...cats].map(c => `<button type="button" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  const counts = cats.map(c => [c, startups.filter(x => x.category === c).length]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const max = counts[0] ? counts[0][1] : 1;
+  $('bars').innerHTML = counts.map(([c, n]) => `<button type="button" data-c="${esc(c)}"><span>${esc(c)}</span><i style="width:${Math.round(n / max * 100)}%"></i><em>${n}</em></button>`).join('');
+  $('mgrid').innerHTML = all.filter(c => c.section === 'mission').sort((a, b) => a.name.localeCompare(b.name)).map(card).join('');
+  render();
+}
+
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  cat = b.dataset.c;
+  for (const x of $('chips').children) x.setAttribute('aria-pressed', x === b);
+  render();
+});
+$('bars').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  cat = b.dataset.c;
+  for (const x of $('chips').children) x.setAttribute('aria-pressed', x.dataset.c === cat);
+  render(); location.hash = 'list';
+});
+$('q').addEventListener('input', render);
+$('sort').addEventListener('change', render);
+
+if (SUBSTACK) {
+  $('signup').innerHTML = `<iframe class="ss" src="${esc(SUBSTACK.replace(/\/$/, ''))}/embed" title="Subscribe to ForwardGov" scrolling="no"></iframe>`;
+} else {
+  $('subForm').addEventListener('submit', e => { e.preventDefault(); $('subNote').textContent = 'Signups open at launch. Thanks for your patience!'; });
+}
+if (CONTACT) $('contact').innerHTML = `Email <a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>`;
+
+fetch('companies.csv').then(r => { if (!r.ok) throw 0; return r.text(); }).then(start)
+  .catch(() => { $('grid').innerHTML = '<p>The List could not load. If you opened this file directly, run it from a web server or GitHub Pages.</p>'; });
+}
+</script>
+</body>
+</html>
