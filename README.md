@@ -29,6 +29,8 @@ At the top of the script near the bottom of `index.html`:
 
 - `SUBSTACK = 'https://forwardgov.substack.com'` turns on the real Substack signup box.
 - `CONTACT = 'hello@forwardgov.com'` shows a contact email in the footer.
+- `SUGGEST = 'https://forms.gle/...'` turns on the "Suggest a company" links.
+- The look is set on the first line: `<html lang="en" data-look="civic">` (also `editorial` or `notepad`).
 
 ## Recommended hosting: GitHub Pages (free)
 

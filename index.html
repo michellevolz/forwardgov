@@ -1,82 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="civic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ForwardGov</title>
-<meta name="claude:search" content="ForwardGov's launch site: a curated, searchable directory of state and local government technology startups and mission-driven employers, each with a short profile and a link to its website or careers page. Visitors filter by category, search by name, and sign up for a weekly jobs newsletter. Dark ink hero with ice-blue cards and a hot pink accent, like a startup job board or build list.">
+<meta name="claude:search" content="ForwardGov's launch site: a curated, searchable directory of state and local government technology startups and mission-driven employers, each with a short profile and a link to its website or careers page. Visitors filter by category, search by name, and sign up for a weekly jobs newsletter. Bold colored hero band with category bars, then a grid of company cards, in a choice of civic green, black-and-red editorial or legal-pad yellow looks, like a startup job board or build list.">
 <meta name="description" content="The List: the state and local govtech startups worth working for, plus a weekly jobs email. Independent and never pay-to-play.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Archivo:wdth,wght@62..125,400..900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#fff,#0c2f3d);--ink:light-dark(#06222e,#e6f4f8);--mute:light-dark(#3c5a66,#9fbcc7);--line:light-dark(#b9dbe6,#1d4a5a);--deep:#06222e;--pink:#ff2e7e;--pinkink:light-dark(#c8105a,#ff6fa5)}
+/* Looks: civic (transit green), editorial (black, white, red), notepad (legal-pad yellow). Pick one on <html data-look="..."> */
+:root{color-scheme:light dark;--r:12px;--pill:999px;--hf:"Inter Tight",Inter,sans-serif;--hw:700;--hs:normal}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-look=civic]{--hero:#00463c;--hink:#fff;--hmute:#c4ddd2;--hline:#ffffff33;--acc:#e6f5c8;--accink:#00463c;--bar:#e6f5c8;
+ --bg:light-dark(#fff,#0b1f1b);--card:light-dark(#f2f6f1,#12302a);--ink:light-dark(#0f2a24,#e9f2ee);--mute:light-dark(#4b625b,#a7bfb6);--line:light-dark(#d5e2da,#24463e);
+ --link:light-dark(#007a5e,#8fe0bd);--news:#e6f5c8;--newsink:#00463c;--newsbtn:#00463c;--newsbtnink:#fff;--soft:light-dark(#f2f6f1,#12302a)}
+:root[data-look=editorial]{--r:0px;--pill:0px;--hf:Archivo,Inter,sans-serif;--hw:800;--hs:112;
+ --hero:light-dark(#fff,#0e0e0e);--hink:light-dark(#0e0e0e,#fff);--hmute:light-dark(#555,#b5b5b5);--hline:light-dark(#0e0e0e,#fff);--acc:#e4002b;--accink:#fff;--bar:#e4002b;
+ --bg:light-dark(#fff,#0e0e0e);--card:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f2f2f2);--mute:light-dark(#555,#b5b5b5);--line:light-dark(#d9d9d9,#333);
+ --link:light-dark(#c10024,#ff5a6e);--news:#0e0e0e;--newsink:#fff;--newsbtn:#e4002b;--newsbtnink:#fff;--soft:light-dark(#f4f4f4,#181818)}
+:root[data-look=notepad]{--r:10px;--pill:10px;--hf:Manrope,Inter,sans-serif;--hw:800;
+ --hero:#ffd84a;--hink:#101418;--hmute:#3d3a2c;--hline:#10141833;--acc:#101418;--accink:#ffd84a;--bar:#101418;
+ --bg:light-dark(#fff,#101418);--card:light-dark(#fff,#181d22);--ink:light-dark(#101418,#eef0f2);--mute:light-dark(#525a63,#a9b1ba);--line:light-dark(#e3e5e8,#2a3138);
+ --link:light-dark(#101418,#ffd84a);--news:#101418;--newsink:#fff;--newsbtn:#ffd84a;--newsbtnink:#101418;--soft:light-dark(#fbf6dc,#181d22)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.mark{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1,h2,h3,.mark{font-family:var(--hf);font-weight:var(--hw);font-stretch:calc(var(--hs) * 1%);line-height:1.05;margin:0;letter-spacing:-.01em}
+:root[data-look=editorial] h1,:root[data-look=editorial] h2,:root[data-look=editorial] .mark{font-variation-settings:"wdth" 112}
 a{color:inherit}
 .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
-nav{background:var(--deep);color:#fff;padding:14px max(5vw,16px);position:sticky;top:0;z-index:5}
+nav{background:var(--hero);color:var(--hink);padding:14px max(5vw,16px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--hline)}
+:root[data-look=editorial] nav{border-bottom:4px solid var(--hink)}
 nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.mark{font-size:22px;text-decoration:none}.mark b{color:var(--pink)}
+.mark{font-size:22px;text-decoration:none}.mark b{color:inherit;opacity:.6}
+:root[data-look=editorial] .mark b{color:var(--acc);opacity:1}
 nav .links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
-nav .links a{text-decoration:none;opacity:.85;font-weight:500;padding:10px 0}nav .links a:hover{opacity:1}
-header{background:var(--deep);color:#fff}
+nav .links a{text-decoration:none;opacity:.85;font-weight:500;padding:10px 0}nav .links a:hover{opacity:1;text-decoration:underline}
+header{background:var(--hero);color:var(--hink)}
 header .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-header h1{font-size:clamp(34px,5.2vw,56px)}
-header p{color:#bcd6df;font-size:18px;max-width:60ch;margin:18px 0 26px}
+header h1{font-size:clamp(36px,5.4vw,60px)}
+header p{color:var(--hmute);font-size:18px;max-width:60ch;margin:18px 0 26px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--pink);background:var(--pink);color:#fff;cursor:pointer;font:inherit;font-weight:600}
-.btn.ghost{background:transparent;color:#fff;border-color:#ffffff55}
-.btn:focus-visible,input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #ffffff33}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:var(--pill);text-decoration:none;border:2px solid var(--acc);background:var(--acc);color:var(--accink);cursor:pointer;font:inherit;font-weight:600}
+.btn.ghost{background:transparent;color:var(--hink);border-color:var(--hline)}
+:root[data-look=editorial] .btn.ghost{border-color:var(--hink)}
+.btn:focus-visible,input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+header .btn:focus-visible,header button:focus-visible{outline-color:var(--hink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--hline)}
+:root[data-look=editorial] .stats{border-top-width:4px}
 .stats div{padding:16px 12px 0 0}
-.stats b{display:block;font:700 clamp(36px,5vw,52px)/1 "Space Grotesk",sans-serif;color:var(--pink)}
-.stats span{color:#bcd6df;font-size:14px}
+.stats b{display:block;font:var(--hw) clamp(40px,5.4vw,58px)/1 var(--hf);color:var(--hink)}
+:root[data-look=editorial] .stats b{color:var(--acc)}
+.stats span{color:var(--hmute);font-size:14px}
 .bars{margin-top:22px;display:grid;gap:6px}
-.bars button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px;color:#dff1f7;min-height:28px}
-.bars i{display:block;height:12px;border-radius:6px;background:#ff2e7e}
-.bars button:hover i,.bars button:focus-visible i{background:#fff}
-.bars button:focus-visible{outline:3px solid var(--pink)}
-.bars em{font-style:normal;text-align:right;color:#bcd6df}
+.bars button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px;color:var(--hink);min-height:28px}
+.bars i{display:block;height:12px;border-radius:calc(var(--r) / 2);background:var(--bar)}
+.bars button:hover i,.bars button:focus-visible i{opacity:.7}
+.bars button:focus-visible{outline:3px solid var(--hink)}
+.bars em{font-style:normal;text-align:right;color:var(--hmute)}
 .tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0 14px}
-.tools input,.tools select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.tools input,.tools select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink)}
 .tools input{flex:1 1 260px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.chips button{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:0 14px;border-radius:var(--pill);border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .count{color:var(--mute);font-size:14px;margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px}
+:root[data-look=editorial] .card{border:0;border-top:3px solid var(--ink);padding:14px 0 18px}
 .card h3{font-size:21px}
-.cat{font-size:13px;font-weight:600;color:var(--pinkink)}
+.cat{font-size:13px;font-weight:600;color:var(--mute)}
 .card p{margin:0;flex:1}
 .meta{font-size:13px;color:var(--mute)}
-.disc{font-size:13px;background:light-dark(#fff1f6,#3a1427);border-radius:8px;padding:8px 10px}
-.go{font-weight:600;font-size:15px;text-decoration:none;color:var(--pinkink);align-self:flex-start;padding:6px 0}
-.go:hover{text-decoration:underline}
+.disc{font-size:13px;background:var(--soft);border-radius:8px;padding:8px 10px}
+.go{font-weight:600;font-size:15px;color:var(--link);align-self:flex-start;padding:6px 0;text-underline-offset:3px}
+.go:hover{text-decoration-thickness:2px}
 .soon{font-size:13px;color:var(--mute)}
-h2{font-size:clamp(30px,4vw,44px)}
+h2{font-size:clamp(30px,4vw,46px)}
 .lede{color:var(--mute);max-width:65ch;margin:10px 0 0;font-size:17px}
-#mission{background:var(--card);border-block:1px solid var(--line)}
+#mission{background:var(--soft);border-block:1px solid var(--line)}
 #mission .card{background:var(--bg)}
-#newsletter{background:var(--pink);color:#fff}
+:root[data-look=editorial] #mission .card{background:transparent}
+#newsletter{background:var(--news);color:var(--newsink)}
 #newsletter .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 #newsletter p{font-size:18px;margin:14px 0 0;max-width:55ch}
-#newsletter ul{margin:14px 0 0;padding-left:20px}
 form.sub{display:flex;gap:10px;flex-wrap:wrap}
-form.sub input{flex:1 1 220px;font:inherit;font-size:16px;min-height:48px;padding:0 16px;border:0;border-radius:999px;color:#06222e}
-form.sub button{background:var(--deep);border-color:var(--deep)}
-.note{font-size:14px;margin-top:10px;opacity:.9}
-iframe.ss{width:100%;height:320px;border:0;border-radius:14px;background:#fff}
+form.sub input{flex:1 1 220px;font:inherit;font-size:16px;min-height:48px;padding:0 16px;border:2px solid currentColor;border-radius:var(--pill);color:#101418;background:#fff}
+form.sub button{background:var(--newsbtn);border-color:var(--newsbtn);color:var(--newsbtnink)}
+.note{font-size:14px;margin-top:10px;opacity:.85}
+iframe.ss{width:100%;height:320px;border:0;border-radius:var(--r);background:#fff}
 .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:24px}
 .about h3{font-size:20px;margin-bottom:8px}.about p{margin:0;color:var(--mute)}
-footer{background:var(--deep);color:#bcd6df;font-size:14px}
+footer{background:var(--hero);color:var(--hmute);font-size:14px;border-top:1px solid var(--hline)}
+:root[data-look=editorial] footer{border-top:4px solid var(--hink)}
+footer .mark{color:var(--hink)}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.head{display:flex;gap:12px;align-items:center}.head .cat{display:block;margin-top:3px}
+.logo{flex:none;width:44px;height:44px;border-radius:var(--r);background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
+.logo img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;opacity:0}
+.logo.has{background:#fff}.logo.has img{opacity:1}.logo.has .ini{visibility:hidden}
+.ini{font:700 15px/1 var(--hf);color:var(--mute)}
+#looks{position:fixed;right:16px;bottom:16px;z-index:9;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#fff;color:#101418;border:1px solid #ccc;border-radius:12px;padding:8px 10px;box-shadow:0 6px 24px #0003;font-size:14px;max-width:calc(100vw - 32px)}
+#looks button{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:8px;border:1.5px solid #ccc;background:#fff;color:#101418;cursor:pointer}
+#looks button[aria-pressed=true]{background:#101418;color:#fff;border-color:#101418}
 @media(max-width:760px){header .wrap,#newsletter .wrap{grid-template-columns:minmax(0,1fr)}nav .links{margin-left:0;gap:14px;font-size:15px}nav .links a{padding:4px 0}}
 </style>
 </head>
@@ -106,6 +136,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <section class="band" id="list"><div class="wrap">
   <h2>The List</h2>
   <p class="lede">Independent companies building for cities, counties and states. Every company is picked by hand. Nobody pays to be here.</p>
+  <p class="lede">Missing a company? <a class="suggest go" hidden target="_blank" rel="noopener">Suggest one ↗</a><span class="nosuggest"> Suggestions open soon.</span></p>
   <div class="tools">
     <input id="q" type="search" placeholder="Search by name, problem or city" aria-label="Search the List">
     <select id="sort" aria-label="Sort"><option value="az">A to Z</option><option value="cat">By category</option></select>
@@ -140,15 +171,15 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <h2>Why ForwardGov</h2>
   <div class="about">
     <div><h3>For technologists</h3><p>Great engineers, designers and operators want to work on problems that matter. Most never hear about the companies doing it in their own city hall. This List is the shortcut.</p></div>
-    <div><h3>How companies get on</h3><p>Independent (not owned by a large incumbent or roll-up), focused on state and local government, and actively building. We review the List regularly and remove companies that are acquired or go quiet.</p></div>
+    <div><h3>How companies get on</h3><p>Independent (not owned by a large incumbent or roll-up), focused on state and local government, and actively building. Anyone can suggest a company; every suggestion is reviewed by hand before it goes on. We review the List regularly and remove companies that are acquired or go quiet.</p></div>
     <div><h3>No pay-to-play</h3><p>Companies cannot buy a spot, a ranking or a mention in the newsletter. The List is an independent personal project.</p></div>
   </div>
 </div></section>
 </main>
 
 <footer class="band"><div class="wrap">
-  <span class="mark" style="color:#fff">Forward<b>Gov</b></span>
-  <span>Know a company that belongs here? <span id="contact">Reply to any newsletter.</span></span>
+  <span class="mark">Forward<b>Gov</b></span>
+  <span>Know a company that belongs here? <a class="suggest" hidden target="_blank" rel="noopener">Suggest it</a><span class="nosuggest">Suggestions open soon.</span> <span id="contact"></span></span>
 </div></footer>
 
 <script>
@@ -156,6 +187,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 // ---- Settings: fill these in at launch ----
 const SUBSTACK = '';   // e.g. 'https://forwardgov.substack.com' — turns on the real signup form
 const CONTACT = '';    // e.g. 'hello@forwardgov.com'
+const SUGGEST = '';    // link to the "Suggest a company" form (e.g. a Google Form) — shows the Suggest buttons
 // -------------------------------------------
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -176,13 +208,22 @@ function parseCSV(text) {
   return rows.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));
 }
 
+const LOGOS = !/claude|claudeusercontent/.test(location.hostname); // artifact previews block outside images
+const initials = n => { const w = n.replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || '').replace(/[0-9]/g, '').slice(0, 2)).toUpperCase(); };
+function logo(c) {
+  const site = safeUrl(c.website) || safeUrl(c.careers);
+  let host = ''; try { host = new URL(site).hostname.replace(/^www\./, ''); } catch (e) {}
+  const ini = `<span class="ini">${esc(initials(c.name))}</span>`;
+  if (!LOGOS || !host || /ashbyhq|greenhouse|rippling|jackandjill|breezy|polymer/.test(host)) return `<span class="logo">${ini}</span>`;
+  return `<span class="logo">${ini}<img src="https://www.google.com/s2/favicons?domain=${esc(host)}&sz=128" alt="" loading="lazy" onload="if(this.naturalWidth>16)this.parentNode.classList.add('has')"></span>`;
+}
+
 function card(c) {
   const link = safeUrl(c.careers) || safeUrl(c.website);
   const label = safeUrl(c.careers) ? 'See open roles' : 'Visit website';
   const meta = [c.location, c.stage].filter(Boolean).map(esc).join(' · ');
   return `<article class="card">
-    <span class="cat">${esc(c.category)}</span>
-    <h3>${esc(c.name)}</h3>
+    <div class="head">${logo(c)}<div><h3>${esc(c.name)}</h3><span class="cat">${esc(c.category)}</span></div></div>
     <p>${esc(c.description)}</p>
     ${meta ? `<span class="meta">${meta}</span>` : ''}
     ${c.disclosure ? `<span class="disc">${esc(c.disclosure)}</span>` : ''}
@@ -238,6 +279,8 @@ if (SUBSTACK) {
 } else {
   $('subForm').addEventListener('submit', e => { e.preventDefault(); $('subNote').textContent = 'Signups open at launch. Thanks for your patience!'; });
 }
+if (SUGGEST) for (const x of document.querySelectorAll('.nosuggest')) x.remove();
+if (SUGGEST) for (const a of document.querySelectorAll('.suggest')) { a.href = SUGGEST; a.hidden = false; }
 if (CONTACT) $('contact').innerHTML = `Email <a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>`;
 
 fetch('companies.csv').then(r => { if (!r.ok) throw 0; return r.text(); }).then(start)
