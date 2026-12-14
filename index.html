@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ForwardGov</title>
 <meta name="claude:search" content="ForwardGov's launch site: a curated, searchable directory of state and local government technology startups and mission-driven employers, each with a short profile and a link to its website or careers page. Visitors filter by category, search by name, and sign up for a weekly jobs newsletter. Bold colored hero band with category bars, then a grid of company cards, in a choice of civic green, black-and-red editorial or legal-pad yellow looks, like a startup job board or build list.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The List: the state and local govtech startups worth working for, plus a weekly jobs email. Independent and never pay-to-play.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +38,7 @@ a{color:inherit}
 nav{background:var(--hero);color:var(--hink);padding:14px max(5vw,16px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--hline)}
 :root[data-look=editorial] nav{border-bottom:4px solid var(--hink)}
 nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.mark{font-size:22px;text-decoration:none}.mark b{color:inherit;opacity:.6}
+.mark{font-size:22px;text-decoration:none;display:inline-flex;align-items:center;gap:10px}.mark .glyph{flex:none;border-radius:7px;box-shadow:0 0 0 1px #ffffff40}.mark b{color:inherit;opacity:.6}
 :root[data-look=editorial] .mark b{color:var(--acc);opacity:1}
 nav .links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
 nav .links a{text-decoration:none;opacity:.85;font-weight:500;padding:10px 0}nav .links a:hover{opacity:1;text-decoration:underline}
@@ -117,7 +119,7 @@ header.photo::after{content:"";position:absolute;inset:0;background:linear-gradi
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="mark" href="#top">Forward<b>Gov</b></a>
+  <a class="mark" href="#top"><svg class="glyph" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#00463c"/><path d="M14 22l14-9 14 9z" fill="#e6f5c8"/><path d="M17 26v19M28 26v19M39 26v19M12 49h40" stroke="#e6f5c8" stroke-width="5.5" stroke-linecap="round"/><path d="M45 25l8 8-8 8" fill="none" stroke="#e6f5c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward<b>Gov</b></span></a>
   <div class="links"><a href="#list">The List</a><a href="#mission">Mission employers</a><a href="#newsletter">Newsletter</a><a href="#about">About</a></div>
 </div></nav>
 
@@ -183,7 +185,7 @@ header.photo::after{content:"";position:absolute;inset:0;background:linear-gradi
 </main>
 
 <footer class="band"><div class="wrap">
-  <span class="mark">Forward<b>Gov</b></span>
+  <span class="mark"><svg class="glyph" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#00463c"/><path d="M14 22l14-9 14 9z" fill="#e6f5c8"/><path d="M17 26v19M28 26v19M39 26v19M12 49h40" stroke="#e6f5c8" stroke-width="5.5" stroke-linecap="round"/><path d="M45 25l8 8-8 8" fill="none" stroke="#e6f5c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward<b>Gov</b></span></span>
   <span>Know a company that belongs here? <a class="suggest" hidden target="_blank" rel="noopener">Suggest it</a><span class="nosuggest">Suggestions open soon.</span> <span id="contact"></span></span>
 </div></footer>
 
