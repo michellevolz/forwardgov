@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ForwardGov</title>
-<meta name="claude:search" content="ForwardGov's launch site: a curated, searchable directory of state and local government technology startups and mission-driven employers, each with a short profile and a link to its website or careers page. Visitors filter by category, search by name, and sign up for a weekly jobs newsletter. Bold colored hero band with category bars, then a grid of company cards, in a choice of civic green, black-and-red editorial or legal-pad yellow looks, like a startup job board or build list.">
+<meta name="claude:search" content="ForwardGov's launch site: a curated, searchable directory of state and local government technology startups and mission-driven employers, each with a short profile and links to its website and careers page. Visitors filter by category, search by name, and sign up for a weekly jobs newsletter. Bold colored hero band with category bars, then a grid of company cards, in a choice of civic green, black-and-red editorial or legal-pad yellow looks, like a startup job board or build list.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The List: the state and local govtech startups worth working for, plus a weekly jobs email. Independent and never pay-to-play.">
@@ -79,7 +79,8 @@ header .btn:focus-visible,header button:focus-visible{outline-color:var(--hink)}
 .card p{margin:0;flex:1}
 .meta{font-size:13px;color:var(--mute)}
 .disc{font-size:13px;background:var(--soft);border-radius:8px;padding:8px 10px}
-.go{font-weight:600;font-size:15px;color:var(--link);align-self:flex-start;padding:6px 0;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:auto}
+.go{font-weight:600;font-size:15px;color:var(--link);padding:6px 0;text-underline-offset:3px}
 .go:hover{text-decoration-thickness:2px}
 .soon{font-size:13px;color:var(--mute)}
 h2{font-size:clamp(30px,4vw,46px)}
@@ -233,15 +234,16 @@ function logo(c) {
 }
 
 function card(c) {
-  const link = safeUrl(c.careers) || safeUrl(c.website);
-  const label = safeUrl(c.careers) ? 'See open roles' : 'Visit website';
+  const web = safeUrl(c.website), jobs = safeUrl(c.careers);
+  const links = [web && `<a class="go" href="${esc(web)}" target="_blank" rel="noopener">Website ↗</a>`,
+                 jobs && `<a class="go" href="${esc(jobs)}" target="_blank" rel="noopener">Open roles ↗</a>`].filter(Boolean).join('');
   const meta = [c.location, c.stage].filter(Boolean).map(esc).join(' · ');
   return `<article class="card">
     <div class="head">${logo(c)}<div><h3>${esc(c.name)}</h3><span class="cat">${esc(c.category)}</span></div></div>
     <p>${esc(c.description)}</p>
     ${meta ? `<span class="meta">${meta}</span>` : ''}
     ${c.disclosure ? `<span class="disc">${esc(c.disclosure)}</span>` : ''}
-    ${link ? `<a class="go" href="${esc(link)}" target="_blank" rel="noopener">${label} ↗</a>` : `<span class="soon">Link coming soon</span>`}
+    ${links ? `<div class="links">${links}</div>` : `<span class="soon">Link coming soon</span>`}
   </article>`;
 }
 
